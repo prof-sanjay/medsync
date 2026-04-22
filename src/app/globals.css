@@ -1,26 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display: 'Sora', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+
+  --color-background: #060C18;
+  --color-surface: #0D1A2D;
+  --color-surface-2: #122035;
+
+  --color-teal: #00D4B8;
+  --color-teal-dim: rgba(0, 212, 184, 0.15);
+  --color-teal-glow: rgba(0, 212, 184, 0.35);
+
+  --color-crimson: #FF3B5C;
+  --color-crimson-dim: rgba(255, 59, 92, 0.15);
+
+  --color-amber: #FFB547;
+  --color-mint: #22C55E;
+
+  --color-text: #E8F4F8;
+  --color-text-muted: #7A9BB5;
+  --color-text-dim: #3D607A;
+
+  --color-border: rgba(0, 212, 184, 0.12);
+  --color-border-strong: rgba(0, 212, 184, 0.25);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: 222 47% 6%;
+  --foreground: 200 60% 95%;
+  --card: 215 40% 11%;
+  --card-foreground: 200 60% 95%;
+  --popover: 215 40% 11%;
+  --popover-foreground: 200 60% 95%;
+  --primary: 174 100% 42%;
+  --primary-foreground: 220 40% 8%;
+  --secondary: 215 35% 17%;
+  --secondary-foreground: 200 50% 85%;
+  --muted: 215 35% 15%;
+  --muted-foreground: 210 25% 50%;
+  --accent: 215 35% 20%;
+  --accent-foreground: 200 60% 95%;
+  --destructive: 350 100% 61%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 215 30% 18%;
+  --input: 215 35% 14%;
+  --ring: 174 100% 42%;
+  --radius: 0.75rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #060C18;
+  color: #E8F4F8;
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 212, 184, 0.06) 0%, transparent 60%);
+  min-height: 100vh;
 }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #060C18; }
+::-webkit-scrollbar-thumb { background: rgba(0, 212, 184, 0.25); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 212, 184, 0.45); }
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 212, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 184, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.glow-teal {
+  box-shadow: 0 0 20px rgba(0, 212, 184, 0.2), 0 0 60px rgba(0, 212, 184, 0.08);
+}
+
+.glow-teal-sm {
+  box-shadow: 0 0 12px rgba(0, 212, 184, 0.15);
+}
+
+.glow-red {
+  box-shadow: 0 0 30px rgba(255, 59, 92, 0.4), 0 0 80px rgba(255, 59, 92, 0.15);
+}
+
+.text-gradient-teal {
+  background: linear-gradient(135deg, #00D4B8 0%, #00A8E8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glass {
+  background: rgba(13, 26, 45, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 212, 184, 0.12);
+}
+
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 20px rgba(255, 59, 92, 0.5); }
+  50% { box-shadow: 0 0 60px rgba(255, 59, 92, 0.9), 0 0 120px rgba(255, 59, 92, 0.4); }
+}
+
+@keyframes ping-slow {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+@keyframes scan-line {
+  0% { top: -2px; }
+  100% { top: 100%; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-up { animation: fade-up 0.5s ease forwards; }
+.animate-fade-in { animation: fade-in 0.4s ease forwards; }
+.animate-slide-in-right { animation: slide-in-right 0.4s ease forwards; }
+.animate-pulse-red { animation: pulse-red 1.5s ease-in-out infinite; }
+.animate-ping-slow { animation: ping-slow 1.5s ease-out infinite; }
+.animate-scan { animation: scan-line 2s linear infinite; }
